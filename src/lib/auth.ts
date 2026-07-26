@@ -91,3 +91,27 @@ export function getDefaultRouteForRole(role: UserRole): string {
     default: return '/customer';
   }
 }
+import { User } from '../types';
+
+export function authenticate(
+  email: string,
+  password: string
+): User | null {
+  const account = DEMO_ACCOUNTS.find(
+    (acc) =>
+      acc.email.toLowerCase() === email.toLowerCase().trim() &&
+      acc.password === password
+  );
+
+  if (!account) {
+    return null;
+  }
+
+  return {
+    id: `user-${account.role.toLowerCase()}`,
+    email: account.email,
+    name: account.name,
+    role: account.role,
+    avatar: account.avatar,
+  };
+}
