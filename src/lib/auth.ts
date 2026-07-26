@@ -91,7 +91,6 @@ export function getDefaultRouteForRole(role: UserRole): string {
     default: return '/customer';
   }
 }
-import { User } from '../types';
 
 export function authenticate(
   email: string,

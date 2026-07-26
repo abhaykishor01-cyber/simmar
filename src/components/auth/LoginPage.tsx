@@ -16,6 +16,7 @@ import {
   Phone
 } from 'lucide-react';
 import { store } from '../../lib/store';
+import { authenticate } from '../../lib/auth';
 import { UserRole } from '../../types';
 
 interface LoginPageProps {
@@ -49,19 +50,20 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleCustomerLoginSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMessage('');
+ const handleCustomerLoginSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+  setErrorMessage('');
 
-    store.loginUser({
-      id: 'u-cust-' + Date.now(),
-      email,
-      name: email.includes('aarav') ? 'Aarav Patel' : email.split('@')[0].toUpperCase(),
-      role: 'CUSTOMER',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80',
-    });
-    onLoginSuccess('CUSTOMER');
-  };
+  const user = authenticate(email, password);
+
+  if (!user) {
+    setErrorMessage('Invalid email or password.');
+    return;
+  }
+
+  store.loginUser(user);
+  onLoginSuccess(user.role);
+};
 
   const handleRegisterSubmit = (e: React.FormEvent) => {
     e.preventDefault();

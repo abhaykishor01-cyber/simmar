@@ -5,7 +5,8 @@ import { createServer as createViteServer } from 'vite';
 
 dotenv.config();
 
-const PORT = 3000;
+const HOST = process.env.HOST || '127.0.0.1';
+const PORT = Number(process.env.PORT || 3000);
 
 async function startServer() {
   const app = express();
@@ -153,7 +154,7 @@ Provide concise, bulleted operational advice with root causes and immediate step
   // Vite Middleware for Dev vs Static for Prod
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { host: HOST, port: PORT, middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -165,8 +166,8 @@ Provide concise, bulleted operational advice with root causes and immediate step
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`RestroPulse OS Server running on http://0.0.0.0:${PORT}`);
+  app.listen(PORT, HOST, () => {
+    console.log(`RestroPulse OS Server running on http://${HOST}:${PORT}`);
   });
 }
 
